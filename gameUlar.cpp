@@ -27,19 +27,105 @@ void tampilkanLoading() {
     }
     usleep(300000);
 }
-void pratinjauArena() {
+void mainkanGame() {
     clear();
-    mvprintw(1, 4, "Pratinjau Arena (Tahap 1) - Tekan tombol apa saja untuk kembali");
+    echo();
+    char namaPemain[30];
+    mvprintw(5, 5, "Masukkan Nama Pemain (tanpa spasi): ");
+    refresh();
+    getstr(namaPemain);
+    noecho();
+
+    clear();
     refresh();
 
-    WINDOW *arena = newwin(TINGGI, LEBAR, 3, 4);
-    box(arena, 0, 0);
-    mvwprintw(arena, TINGGI / 2, (LEBAR / 2) - 6, "ARENA SNAKE");
-    wrefresh(arena);
+    WINDOW *arena = newwin(TINGGI, LEBAR, 2, 4);
+    keypad(arena, TRUE);
+    nodelay(arena, TRUE);
 
-    getch();
-    delwin(arena);
-}
+    int ularX[MAX_ULAR], ularY[MAX_ULAR];
+    int panjangUlar = 3;
+    int arah = KEY_RIGHT;
+    int skor = 0;
+    bool gameOver = false;
+
+    for (int i = 0; i < panjangUlar; i++) {
+        ularX[i] = (LEBAR / 2) - i;
+        ularY[i] = TINGGI / 2;
+    }
+
+    int makanX = 1 + rand() % (LEBAR - 2);
+    int makanY = 1 + rand() % (TINGGI - 2);
+
+    while (!gameOver) {
+        int tombol = wgetch(arena);
+        switch (tombol) {
+            case KEY_UP:
+                if (arah != KEY_DOWN) arah = KEY_UP;
+                break;
+            case KEY_DOWN:
+                if (arah != KEY_UP) arah = KEY_DOWN;
+                break;
+            case KEY_LEFT:
+                if (arah != KEY_RIGHT) arah = KEY_LEFT;
+                break;
+            case KEY_RIGHT:
+                if (arah != KEY_LEFT) arah = KEY_RIGHT;
+                break;
+            case 'q':
+            case 'Q':
+                gameOver = true;
+                break;
+        }
+
+        for (int i = panjangUlar - 1; i > 0; i--) {
+            ularX[i] = ularX[i - 1];
+            ularY[i] = ularY[i - 1];
+        }
+
+        if (arah == KEY_UP) ularY[0]--;
+        else if (arah == KEY_DOWN) ularY[0]++;
+        else if (arah == KEY_LEFT) ularX[0]--;
+        else if (arah == KEY_RIGHT) ularX[0]++;
+
+        if (ularX[0] <= 0 || ularX[0] >= LEBAR - 1 || ularY[0] <= 0 || ularY[0] >= TINGGI - 1) {
+            gameOver = true;
+        }
+
+        for (int i = 1; i < panjangUlar; i++) {
+            if (ularX[0] == ularX[i] && ularY[0] == ularY[i]) {
+                gameOver = true;
+                break;
+            }
+        }
+
+        if (ularX[0] == makanX && ularY[0] == makanY) {
+            skor += 10;
+            if (panjangUlar < MAX_ULAR) panjangUlar++;
+            makanX = 1 + rand() % (LEBAR - 2);
+            makanY = 1 + rand() % (TINGGI - 2);
+        }
+
+        werase(arena);
+        box(arena, 0, 0);
+
+        wattron(arena, COLOR_PAIR(3));
+        mvwprintw(arena, makanY, makanX, "*");
+        wattroff(arena, COLOR_PAIR(3));
+
+        wattron(arena, COLOR_PAIR(1));
+        for (int i = 0; i < panjangUlar; i++) {
+            if (i == 0) mvwprintw(arena, ularY[i], ularX[i], "O");
+            else mvwprintw(arena, ularY[i], ularX[i], "o");
+        }
+        wattroff(arena, COLOR_PAIR(1));
+
+        mvprintw(1, 4, "Pemain: %s | Skor: %d | 'q' keluar", namaPemain, skor);
+        refresh();
+        wrefresh(arena);
+
+        usleep(120000);
+    }
 
 int tampilkanMenu() {
     const char *opsi[] = {"Mulai Game (Pratinjau)", "Keluar"};
