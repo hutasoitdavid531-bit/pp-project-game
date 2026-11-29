@@ -126,7 +126,7 @@ void mainkanGame() {
 
         usleep(120000);
     }
-
+}
 int tampilkanMenu() {
     const char *opsi[] = {"Mulai Game (Pratinjau)", "Keluar"};
     int jumlahOpsi = 2;
