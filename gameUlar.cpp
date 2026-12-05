@@ -215,26 +215,26 @@ void mainkanGame() {
     }
 }
 int tampilkanMenu() {
-    const char *opsi[] = {"Mulai Game (Pratinjau)", "Keluar"};
-    int jumlahOpsi = 2;
+    const char *opsi[] = {"Mulai Game", "Leaderboard", "Keluar"};
+    int jumlahOpsi = 3;
     int pilihanTerpilih = 0;
 
-    WINDOW *menuWin = newwin(9, 32, 5, 10);
+    WINDOW *menuWin = newwin(10, 30, 5, 10);
     keypad(menuWin, TRUE);
 
     do {
         werase(menuWin);
         box(menuWin, 0, 0);
-        mvwprintw(menuWin, 1, 8, "=== SNAKE GAME ===");
+        mvwprintw(menuWin, 1, 7, "=== SNAKE GAME ===");
 
         for (int i = 0; i < jumlahOpsi; i++) {
             if (i == pilihanTerpilih) {
                 wattron(menuWin, A_REVERSE);
             }
-            mvwprintw(menuWin, 3 + i, 4, "%s", opsi[i]);
+            mvwprintw(menuWin, 3 + i, 5, "%s", opsi[i]);
             wattroff(menuWin, A_REVERSE);
         }
-        mvwprintw(menuWin, 7, 3, "Gunakan Panah & Enter");
+        mvwprintw(menuWin, 8, 3, "Gunakan Panah & Enter");
         wrefresh(menuWin);
 
         int tombol = wgetch(menuWin);
@@ -273,7 +273,9 @@ int main() {
 
         if (pilihan == 0) {
             mainkanGame();
-        } else {
+        } f (pilihan == 1) {
+            tampilkanLeaderboard();
+        } else if (pilihan == 2) {
             break;
         }
     }
