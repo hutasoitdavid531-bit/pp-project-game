@@ -274,7 +274,7 @@ int main() {
 
         if (pilihan == 0) {
             mainkanGame();
-        } f (pilihan == 1) {
+        } else if (pilihan == 1) {
             tampilkanLeaderboard();
         } else if (pilihan == 2) {
             break;
