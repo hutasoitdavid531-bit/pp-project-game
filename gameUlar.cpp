@@ -87,6 +87,7 @@ void tampilkanLeaderboard() {
     mvwprintw(lbWin, 14, 4, "Tekan 'c' untuk cari nama pemain");
     mvwprintw(lbWin, 15, 4, "Tekan tombol lain untuk kembali");
     wrefresh(lbWin);
+    flushinp();
 
     int tombol = getch();
     if (tombol == 'c' || tombol == 'C') {
@@ -123,6 +124,7 @@ void mainkanGame() {
     refresh();
     getstr(namaPemain);
     noecho();
+    flushinp();
 
     clear();
     refresh();
