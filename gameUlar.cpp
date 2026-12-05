@@ -226,7 +226,6 @@ void mainkanGame() {
     refresh();
     getch();
 }
-}
 int tampilkanMenu() {
     const char *opsi[] = {"Mulai Game", "Leaderboard", "Keluar"};
     int jumlahOpsi = 3;
