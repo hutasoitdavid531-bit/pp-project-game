@@ -30,7 +30,7 @@ void tampilkanLoading() {
 }
 
 void simpanSkor(string nama, int skor) {
-    ofstrean fileSkor;
+    ofstream fileSkor;
     fileSkor.open("leaderboard.txt", ios::app);
     if (!fileSkor.fail()) {
         fileSkor << nama << " " << skor << endl;
