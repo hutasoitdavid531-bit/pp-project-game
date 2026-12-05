@@ -27,6 +27,16 @@ void tampilkanLoading() {
     }
     usleep(300000);
 }
+
+void simpanSkor(string nama, int skor) {
+    ofstrean fileSkor;
+    fileSkor.open("leaderboard.txt", ios::app);
+    if (!fileSkor.fail()) {
+        fileSkor << nama << " " << skor << endl;
+    }
+    fileSkor.close():
+}
+
 void mainkanGame() {
     clear();
     echo();
