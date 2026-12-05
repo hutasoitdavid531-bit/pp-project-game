@@ -9,6 +9,7 @@ using namespace std;
 const int LEBAR = 40;
 const int TINGGI = 20;
 const int MAX_ULAR = 100;
+const int MAX_DATA = 100;
 
 void tampilkanLoading() {
     clear();
