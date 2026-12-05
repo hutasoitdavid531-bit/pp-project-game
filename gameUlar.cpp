@@ -32,12 +32,10 @@ void tampilkanLoading() {
 
 void simpanSkor(const string& nama, int skor) {
     ofstream fileSkor("leaderboard.txt", ios::app);
-    fileSkor.open("leaderboard.txt", ios::app);
-    if (!fileSkor.is_open()) {
+    if (fileSkor.is_open()) {
         fileSkor << nama << " " << skor << "\n";
-    
-    fileSkor.close();
     }
+    fileSkor.close();
 }
 
 void tampilkanLeaderboard() {
@@ -216,6 +214,18 @@ void mainkanGame() {
 
         usleep(120000);
     }
+    delwin(arena);
+    simpanSkor(string(namaPemain), skor);
+
+    clear();
+    attron(COLOR_PAIR(3));
+    mvprintw(8, 10, "=== GAME OVER ===");
+    attroff(COLOR_PAIR(3));
+    mvprintw(10, 10, "Skor Akhir %s: %d", namaPemain, skor);
+    mvprintw(12, 10, "Tekan tombol apa saja untuk ke menu...");
+    refresh();
+    getch();
+}
 }
 int tampilkanMenu() {
     const char *opsi[] = {"Mulai Game", "Leaderboard", "Keluar"};
