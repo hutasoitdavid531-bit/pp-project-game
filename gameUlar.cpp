@@ -30,13 +30,14 @@ void tampilkanLoading() {
     usleep(300000);
 }
 
-void simpanSkor(string nama, int skor) {
-    ofstream fileSkor;
+void simpanSkor(const string& nama, int skor) {
+    ofstream fileSkor("leaderboard.txt", ios::app);
     fileSkor.open("leaderboard.txt", ios::app);
-    if (!fileSkor.fail()) {
-        fileSkor << nama << " " << skor << endl;
-    }
+    if (!fileSkor.is_open()) {
+        fileSkor << nama << " " << skor << "\n";
+    
     fileSkor.close();
+    }
 }
 
 void tampilkanLeaderboard() {
