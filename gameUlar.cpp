@@ -37,6 +37,83 @@ void simpanSkor(string nama, int skor) {
     fileSkor.close():
 }
 
+void tampilkanLeaderboard() {
+    clear();
+    ifstream fileSkor;
+    fileSkor.open("leaderboard.txt");
+
+    string namaList[MAX_DATA];
+    int skorList[MAX_DATA];
+    int jumlahData = 0;
+
+    if (fileSkor.fail()) {
+        mvprintw(5, 5, "Belum ada data skor tersimpan!");
+        mvprintw(7, 5, "Tekan tombol apa saja untuk kembali...");
+        refresh();
+        getch();
+        return;
+    }
+
+    while (fileSkor >> namaList[jumlahData] >> skorList[jumlahData]) {
+        jumlahData++;
+        if (jumlahData >= MAX_DATA) break;
+    }
+    fileSkor.close();
+
+    for (int i = 0; i < jumlahData - 1; i++) {
+        for (int j = 0; j < jumlahData - i - 1; j++) {
+            if (skorList[j] < skorList[j + 1]) {
+                int tempSkor = skorList[j];
+                skorList[j] = skorList[j + 1];
+                skorList[j + 1] = tempSkor;
+
+                string tempNama = namaList[j];
+                namaList[j] = namaList[j + 1];
+                namaList[j + 1] = tempNama;
+            }
+        }
+    }
+
+    WINDOW *lbWin = newwin(18, 45, 2, 5);
+    box(lbWin, 0, 0);
+    mvwprintw(lbWin, 1, 13, "=== LEADERBOARD ===");
+
+    int batas = (jumlahData < 10) ? jumlahData : 10;
+    for (int i = 0; i < batas; i++) {
+        mvwprintw(lbWin, 3 + i, 4, "%d. %-15s : %d", i + 1, namaList[i].c_str(), skorList[i]);
+    }
+
+    mvwprintw(lbWin, 14, 4, "Tekan 'c' untuk cari nama pemain");
+    mvwprintw(lbWin, 15, 4, "Tekan tombol lain untuk kembali");
+    wrefresh(lbWin);
+
+    int tombol = getch();
+    if (tombol == 'c' || tombol == 'C') {
+        echo();
+        char cariNama[30];
+        mvwprintw(lbWin, 16, 4, "Masukkan nama: ");
+        wrefresh(lbWin);
+        wgetstr(lbWin, cariNama);
+        noecho();
+
+        bool ketemu = false;
+        for (int i = 0; i < jumlahData; i++) {
+            if (namaList[i] == string(cariNama)) {
+                mvwprintw(lbWin, 16, 4, "Ditemukan! Peringkat %d (Skor: %d)   ", i + 1, skorList[i]);
+                ketemu = true;
+                break;
+            }
+        }
+        if (!ketemu) {
+            mvwprintw(lbWin, 16, 4, "Pemain '%s' tidak ditemukan!       ", cariNama);
+        }
+        wrefresh(lbWin);
+        getch();
+    }
+
+    delwin(lbWin);
+}
+
 void mainkanGame() {
     clear();
     echo();
