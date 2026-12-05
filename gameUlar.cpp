@@ -36,7 +36,7 @@ void simpanSkor(string nama, int skor) {
     if (!fileSkor.fail()) {
         fileSkor << nama << " " << skor << endl;
     }
-    fileSkor.close():
+    fileSkor.close();
 }
 
 void tampilkanLeaderboard() {
