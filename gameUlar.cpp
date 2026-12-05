@@ -1,5 +1,6 @@
 #include <ncurses.h>  
 #include <unistd.h>    
+#include <fstream>
 #include <string>
 #include <cstdlib>
 #include <ctime>
